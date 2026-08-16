@@ -59,7 +59,8 @@ STATUS_TAGS = {
     "читаю": "книги/читаю",
     "читаю сейчас": "книги/читаю",
     "хочу прочитать": "книги/хочу-прочитать",
-    "не дочитал": "книги/брошено",
+    "не дочитал": "книги/не-дочитал",
+    "не дочитано": "книги/не-дочитал",
 }
 
 INVALID_FS_CHARS = r'[\\/:*?"<>|#^\[\]]'
@@ -448,6 +449,7 @@ const tabs = [["все", pages], ...keys.map(k => [k, groups.get(k)])];
 
 const bar = dv.el("div", "", { cls: "lib-tabs" });
 const target = dv.el("div", "", { cls: "lib-cards" });
+target.style.maxWidth = "%WIDTH%";   // ширина списка: "50%", "700px", "100%"
 target.style.setProperty("--lib-cover-width", "110px");
 
 const fmtDate = p => {
@@ -584,6 +586,7 @@ const tabs = [["все", pages], ...keys.map(k => [k, groups.get(k)])];
 
 const bar = dv.el("div", "", { cls: "lib-tabs" });
 const target = dv.el("div", "", { cls: "lib-table" });
+target.style.maxWidth = "%WIDTH%";
 
 const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
 
@@ -633,18 +636,21 @@ tabs.forEach(([key, list], i) => {
 ```'''
 
 
-def build_index(books: list, folder_name: str, view: str = "cards") -> str:
+def build_index(books: list, folder_name: str, view: str = "cards",
+                width: str = "50%") -> str:
     head = ("---\n"
             "tags: [книги, moc]\n"
             "cssclasses: [wide-table]\n"
             "---\n\n"
             "# Библиотека\n\n")
-    tail = f"\n\nВсего импортировано книг: {len(books)}\n"
+    tail = "\n"
 
     if view == "cards":
-        return head + INDEX_CARDS.replace("%FOLDER%", folder_name) + tail
+        return head + INDEX_CARDS.replace("%FOLDER%", folder_name) \
+                                 .replace("%WIDTH%", width) + tail
     if view == "table":
-        return head + INDEX_JS.replace("%FOLDER%", folder_name) + tail
+        return head + INDEX_JS.replace("%FOLDER%", folder_name) \
+                              .replace("%WIDTH%", width) + tail
 
     # запасной вариант без JS: свой сворачиваемый раздел на каждую полку
     statuses = []
@@ -691,6 +697,8 @@ def main(argv=None) -> int:
     p.add_argument("--index-view", choices=["cards", "table", "static"], default="cards",
                    help="вид оглавления: карточки с обложками (по умолчанию), "
                         "таблица с переключателем или разделы без JS")
+    p.add_argument("--index-width", default="50%",
+                   help="ширина списка в оглавлении: 50%% (по умолчанию), 700px, 100%%")
     p.add_argument("--date-field", default="",
                    help="имя колонки с датой прочтения, если она определилась неверно")
     p.add_argument("--show-sample", action="store_true",
@@ -756,7 +764,8 @@ def main(argv=None) -> int:
 
     if args.index and not args.dry_run:
         (args.output / "Библиотека.md").write_text(
-            build_index(books, args.output.name, view=args.index_view),
+            build_index(books, args.output.name, view=args.index_view,
+                        width=args.index_width),
             encoding="utf-8")
 
     if args.dry_run:
