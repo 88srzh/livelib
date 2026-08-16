@@ -1,0 +1,187 @@
+/* wide-table.css — широкая таблица в заметках с cssclasses: [wide-table]
+   Положить в <хранилище>/.obsidian/snippets/wide-table.css
+   и включить: Настройки → Оформление → Фрагменты CSS. */
+
+/* снимаем ограничение «читаемой длины строки» только в этих заметках */
+.wide-table .markdown-preview-sizer,
+.wide-table .markdown-preview-sizer > div,
+.wide-table.markdown-preview-view .markdown-preview-sizer,
+.wide-table .cm-sizer,
+.wide-table .cm-contentContainer,
+.wide-table.markdown-source-view.mod-cm6 .cm-content,
+.wide-table.markdown-source-view.mod-cm6 .cm-line {
+  max-width: 100% !important;
+  width: 100% !important;
+}
+
+/* таблица занимает всю доступную ширину */
+.wide-table table.dataview,
+.wide-table table {
+  width: 100% !important;
+  table-layout: auto;
+  font-size: 0.9em;
+}
+
+/* колонки: название тянется, остальные — по содержимому */
+.wide-table table.dataview th:first-child,
+.wide-table table.dataview td:first-child {
+  width: 45%;
+}
+
+.wide-table table.dataview th:nth-child(n + 3),
+.wide-table table.dataview td:nth-child(n + 3) {
+  white-space: nowrap;
+  width: 1%;
+  text-align: right;
+}
+
+.wide-table table.dataview td,
+.wide-table table.dataview th {
+  padding: 4px 10px;
+  vertical-align: top;
+}
+
+/* карточки книг */
+.lib-card {
+  padding: 18px 0;
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+
+.lib-card:last-child {
+  border-bottom: none;
+}
+
+.lib-date {
+  color: var(--text-muted);
+  font-size: 0.8em;
+  margin-bottom: 8px;
+}
+
+.lib-row {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.lib-cover {
+  flex: 0 0 110px;
+  width: 110px;
+}
+
+.lib-cover img {
+  width: 100%;
+  border-radius: 4px;
+  display: block;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.2);
+}
+
+.lib-cover-empty {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  background: var(--background-modifier-border);
+  color: var(--text-faint);
+  font-size: 2em;
+}
+
+.lib-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.lib-title a {
+  font-size: 1.05em;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.lib-author {
+  color: var(--text-normal);
+  margin-top: 2px;
+}
+
+.lib-ratings {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 6px 0;
+}
+
+.lib-avg {
+  font-size: 0.9em;
+  color: var(--text-normal);
+}
+
+.lib-mine {
+  background: var(--interactive-accent);
+  color: var(--text-on-accent);
+  border-radius: 4px;
+  padding: 1px 7px;
+  font-size: 0.8em;
+  font-weight: 600;
+}
+
+.lib-meta {
+  color: var(--text-muted);
+  font-size: 0.88em;
+}
+
+.lib-desc {
+  margin-top: 6px;
+  color: var(--text-muted);
+  font-size: 0.9em;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.lib-status {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 4px 14px;
+  border-radius: 999px;
+  background: var(--background-modifier-hover);
+  color: var(--text-normal);
+  font-size: 0.85em;
+}
+
+/* кнопки-переключатели полок */
+.lib-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 12px 0;
+}
+
+.lib-tabs button {
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--background-modifier-border);
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.85em;
+  cursor: pointer;
+  box-shadow: none;
+}
+
+.lib-tabs button:hover {
+  background: var(--background-modifier-hover);
+  color: var(--text-normal);
+}
+
+.lib-tabs button.is-active {
+  background: var(--interactive-accent);
+  border-color: var(--interactive-accent);
+  color: var(--text-on-accent);
+}
+
+/* убираем маркеры списков, если в ячейку попадает массив */
+.wide-table table.dataview ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
